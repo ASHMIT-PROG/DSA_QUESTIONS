@@ -1,15 +1,41 @@
+import java.util.Arrays;
+
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        Map<Integer, Integer> pairIdx = new HashMap<>();// here we will use hashmap
+
+        // Step 1: Store original indices
+        int[][] arr = new int[nums.length][2];
 
         for (int i = 0; i < nums.length; i++) {
-            int num = nums[i];
-            if (pairIdx.containsKey(target - num)) {
-                return new int[] { i, pairIdx.get(target - num) };
-            }
-            pairIdx.put(num, i);
+            arr[i][0] = nums[i];
+            arr[i][1] = i;
         }
 
-        return new int[] {};        
+        // Step 2: Sort according to values
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+
+        // Step 3: Initialize two pointers
+        int left = 0;
+        int right = arr.length - 1;
+
+        // Step 4: Two pointer traversal
+        while (left < right) {
+
+            int sum = arr[left][0] + arr[right][0];
+
+            if (sum == target) {
+                return new int[]{arr[left][1], arr[right][1]};
+            }
+
+            else if (sum < target) {
+                left++;
+            }
+
+            else {
+                right--;
+            }
+        }
+
+        return new int[]{};
     }
 }
