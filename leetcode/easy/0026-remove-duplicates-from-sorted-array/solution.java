@@ -1,15 +1,20 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int i = 0;
-        if (nums.length==0){
-            return 0;
+        int left = 0; // left pointer at 0 index
+        if(nums.length==0){// check kiya ki array empty toh nahi
+            return 0; // if empty no elements 
         }
-        for (int j = 1;j<nums.length;j++){
-            if(nums[i]!=nums[j]){
-                i++;
-                nums[i]=nums[j];
-            }
+
+        for (int right =1;right<=nums.length-1;right++){// right pointer initially just left ke baad
+        //nums.length-1 = aakhri element tak
+        if(nums[left]!=nums[right]){
+            left++;
+            nums[left]=nums[right];//updatation statement
+
         }
-        return i+1;
+        
+        
+        }
+        return left+1; // coz mann lo 3 elementsunie mile toh 0,1,2 so for 0 based indexing  we used 3
     }
 }
