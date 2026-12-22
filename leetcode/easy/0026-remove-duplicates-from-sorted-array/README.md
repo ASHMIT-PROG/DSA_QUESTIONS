@@ -4,11 +4,14 @@
 
 ## Problem
 
-Given an integer array `nums` sorted in  **non-decreasing order**, remove the duplicates  **in-place**  such that each unique element appears only  **once**. The  **relative order**  of the elements should be kept the  **same**.
+You are given an integer array `nums` sorted in **non-decreasing order**. Let `k` be the number of distinct elements in `nums`.
 
-Consider the number of  *unique elements*  in `nums` to be `k​​​​​​​`​​​​​​​. After removing duplicates, return the number of unique elements `k`.
+Your task is to:
 
-The first `k` elements of `nums` should contain the unique numbers in  **sorted order**. The remaining elements beyond index `k - 1` can be ignored.
+- Modify `nums` **in-place** so that its first `k` elements contain each distinct value exactly once, in sorted order.
+- Return `k`.
+
+Only the first `k` elements of `nums` are checked. The remaining elements can have any value, and you do not need to change the length of the array.
 
  **Custom Judge:** 
 
@@ -27,14 +30,17 @@ for (int i = 0; i < k; i++) {
 
 ```
 
-If all assertions pass, then your solution will be  **accepted**.
+If all assertions pass, then your solution will be **accepted**.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
-Input: nums = [1,1,2]
+Input:
+int[] nums = new int[]{1, 1, 2};
 Output: 2, nums = [1,2,_]
 Explanation: Your function should return k = 2, with the first two elements of nums being 1 and 2 respectively.
 It does not matter what you leave beyond the returned k (hence they are underscores).
@@ -44,7 +50,8 @@ It does not matter what you leave beyond the returned k (hence they are undersco
  **Example 2:** 
 
 ```
-Input: nums = [0,0,1,1,1,2,2,3,3,4]
+Input:
+int[] nums = new int[]{0, 0, 1, 1, 1, 2, 2, 3, 3, 4};
 Output: 5, nums = [0,1,2,3,4,_,_,_,_,_]
 Explanation: Your function should return k = 5, with the first five elements of nums being 0, 1, 2, 3, and 4 respectively.
 It does not matter what you leave beyond the returned k (hence they are underscores).
@@ -55,31 +62,36 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
  **Constraints:** 
 
-- 1 <= nums.length <= 3 * 104
-- -100 <= nums[i] <= 100
-- nums is sorted in non-decreasing order.
+- `1 <= nums.length <= 3 * 104`
+- `-100 <= nums[i] <= 100`
+- `nums` is sorted in **non-decreasing** order.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 84.01%)  
-**Memory:** 46.1 MB (beats 93.90%)  
-**Submitted:** 2026-11-07T18:12:09.907Z  
+**Runtime:** 1 ms (beats 99.70%)  
+**Memory:** 46.3 MB (beats 21.77%)  
+**Submitted:** 2026-12-22T19:56:21.915Z  
 
 ```java
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int i = 0;
-        if (nums.length==0){
-            return 0;
+        int left = 0; // left pointer at 0 index
+        if(nums.length==0){// check kiya ki array empty toh nahi
+            return 0; // if empty no elements 
         }
-        for (int j = 1;j<nums.length;j++){
-            if(nums[i]!=nums[j]){
-                i++;
-                nums[i]=nums[j];
-            }
+
+        for (int right =1;right<=nums.length-1;right++){// right pointer initially just left ke baad
+        //nums.length-1 = aakhri element tak
+        if(nums[left]!=nums[right]){
+            left++;
+            nums[left]=nums[right];//updatation statement
+
         }
-        return i+1;
+        
+        
+        }
+        return left+1; // coz mann lo 3 elementsunie mile toh 0,1,2 so for 0 based indexing  we used 3
     }
 }
 ```
