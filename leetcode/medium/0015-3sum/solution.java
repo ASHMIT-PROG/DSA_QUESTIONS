@@ -1,3 +1,4 @@
+
 import java.util.*;
 
 class Solution {
@@ -34,10 +35,23 @@ class Solution {
                     left++;
                     right--;
 
-                } 
+                    // Skip duplicate left elements
+                    while (left < right &&
+                           nums[left] == nums[left - 1]) {
+                        left++;
+                    }
+
+                    // Skip duplicate right elements
+                    while (left < right &&
+                           nums[right] == nums[right + 1]) {
+                        right--;
+                    }
+                }
+
                 else if (sum < target) {
                     left++;
-                } 
+                }
+
                 else {
                     right--;
                 }
