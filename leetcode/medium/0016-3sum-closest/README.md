@@ -45,9 +45,9 @@ Explanation: The sum that is closest to the target is 0. (0 + 0 + 0 = 0).
 ## Solution
 
 **Language:** Java  
-**Runtime:** 16 ms (beats 95.90%)  
-**Memory:** 45.1 MB (beats 27.77%)  
-**Submitted:** 2026-12-27T13:47:23.481Z  
+**Runtime:** 15 ms (beats 98.64%)  
+**Memory:** 45.5 MB (beats 5.91%)  
+**Submitted:** 2026-12-27T13:48:33.164Z  
 
 ```java
 class Solution {
@@ -60,16 +60,16 @@ class Solution {
 
         int min_diff = Integer.MAX_VALUE; // initially compare ke liye
 
-        for (int i =0;i<n-2;i++){
+        for (int i =0;i<n-2;i++){ // last ke 2 spaces leave krr diye for left and right ptr
             
-            int left = i+1;
+            int left = i+1; 
 
-            int right = n-1;
+            int right = n-1; // last position
 
 
             while(left<right){
 
-                            int sum = nums[i]+nums[left]+nums[right];
+                            int sum = nums[i]+nums[left]+nums[right]; 
 
                 
                 if(sum == target){
@@ -87,8 +87,9 @@ class Solution {
                 int diff_to_target = Math.abs(sum - target);
 
                 if (diff_to_target<min_diff){
-                        result_sum = sum;
-                        min_diff = diff_to_target;
+                        result_sum = sum; // hrr iteration me change hoga 
+
+                        min_diff = diff_to_target; // same
                 }
 
 
