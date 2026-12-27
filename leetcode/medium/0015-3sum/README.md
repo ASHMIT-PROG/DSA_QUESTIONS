@@ -48,49 +48,64 @@ Explanation: The only possible triplet sums up to 0.
 
  **Constraints:** 
 
-- 3 <= nums.length <= 3000
-- -105 <= nums[i] <= 105
+- `3 <= nums.length <= 3000`
+- `-105 <= nums[i] <= 105`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 29 ms (beats 94.21%)  
-**Memory:** 58.5 MB (beats 89.99%)  
-**Submitted:** 2026-11-15T18:16:55.461Z  
+**Runtime:** 2 ms  
+**Memory:** 42.4 MB  
+**Submitted:** 2026-12-27T09:37:05.310Z  
 
 ```java
+import java.util.*;
+
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        List<List<Integer>> res = new ArrayList<>();
+
+        List<List<Integer>> result = new ArrayList<>();
+
         Arrays.sort(nums);
 
-        for (int i = 0; i < nums.length; i++) {
-            if (i > 0 && nums[i] == nums[i-1]) {
+        int n = nums.length;
+
+        for (int i = 0; i < n - 2; i++) {
+
+            // Skip duplicate fixed elements
+            if (i > 0 && nums[i] == nums[i - 1]) {
                 continue;
             }
-            
-            int j = i + 1;
-            int k = nums.length - 1;
 
-            while (j < k) {
-                int total = nums[i] + nums[j] + nums[k];
+            int left = i + 1;
+            int right = n - 1;
 
-                if (total > 0) {
-                    k--;
-                } else if (total < 0) {
-                    j++;
-                } else 
-                {
-                    res.add(Arrays.asList(nums[i], nums[j], nums[k]));
-                    j++;
+            int target = -nums[i];
 
-                    while (nums[j] == nums[j-1] && j < k) {
-                        j++;
-                    }
+            while (left < right) {
+
+                int sum = nums[left] + nums[right];
+
+                if (sum == target) {
+
+                    result.add(Arrays.asList(
+                        nums[i], nums[left], nums[right]
+                    ));
+
+                    left++;
+                    right--;
+
+                } 
+                else if (sum < target) {
+                    left++;
+                } 
+                else {
+                    right--;
                 }
             }
         }
-        return res;        
+
+        return result;
     }
 }
 ```
