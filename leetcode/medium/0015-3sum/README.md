@@ -54,11 +54,12 @@ Explanation: The only possible triplet sums up to 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms  
-**Memory:** 42.4 MB  
-**Submitted:** 2026-12-27T09:37:05.310Z  
+**Runtime:** 36 ms (beats 38.61%)  
+**Memory:** 58.4 MB (beats 80.70%)  
+**Submitted:** 2026-12-27T09:37:54.329Z  
 
 ```java
+
 import java.util.*;
 
 class Solution {
@@ -95,10 +96,23 @@ class Solution {
                     left++;
                     right--;
 
-                } 
+                    // Skip duplicate left elements
+                    while (left < right &&
+                           nums[left] == nums[left - 1]) {
+                        left++;
+                    }
+
+                    // Skip duplicate right elements
+                    while (left < right &&
+                           nums[right] == nums[right + 1]) {
+                        right--;
+                    }
+                }
+
                 else if (sum < target) {
                     left++;
-                } 
+                }
+
                 else {
                     right--;
                 }
@@ -108,6 +122,7 @@ class Solution {
         return result;
     }
 }
+
 ```
 
 ---
