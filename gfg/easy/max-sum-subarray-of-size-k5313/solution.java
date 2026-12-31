@@ -3,28 +3,31 @@ class Solution {
 
         int n = arr.length;
 
-        // Invalid input conditions
-        if (arr == null || k <= 0 || n < k) {
-            return 0;
-        }
+        if (k <= 0 || n < k) return 0;
 
         int windowSum = 0;
-        int maxSum = Integer.MIN_VALUE;
 
-        // Step 1: Calculate sum of first k elements
         for (int i = 0; i < k; i++) {
             windowSum += arr[i];
         }
 
-        maxSum = windowSum;
+        int maxSum = windowSum;
 
-        // Step 2: Slide the window
-        for (int i = k; i < n; i++) {
+        int low = 0;
+        int high = k - 1;
 
-            // Remove outgoing element and add incoming element
-            windowSum = windowSum + arr[i] - arr[i - k];
+        while (high < n - 1) {
 
-            // Update maximum sum
+            // Remove outgoing element
+            windowSum -= arr[low];
+
+            // Move both pointers
+            low++;
+            high++;
+
+            // Add incoming element
+            windowSum += arr[high];
+
             maxSum = Math.max(maxSum, windowSum);
         }
 
