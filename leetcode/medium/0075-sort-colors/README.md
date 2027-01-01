@@ -50,14 +50,14 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.1 MB (beats 34.14%)  
-**Submitted:** 2026-12-27T22:32:23.816Z  
+**Memory:** 43.2 MB (beats 18.32%)  
+**Submitted:** 2027-01-01T18:28:13.806Z  
 
 ```java
 class Solution {
     public void sortColors(int[] nums) {
         int zeros = 0, ones = 0, n = nums.length;
-        for(int num : nums) {
+        for(int num : nums) { // for each loop
             if(num == 0) zeros++;
             else if(num == 1) ones++;
         }  
