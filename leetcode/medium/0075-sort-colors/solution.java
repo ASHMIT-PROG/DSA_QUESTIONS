@@ -1,7 +1,7 @@
 class Solution {
     public void sortColors(int[] nums) {
         int zeros = 0, ones = 0, n = nums.length;
-        for(int num : nums) {
+        for(int num : nums) { // for each loop
             if(num == 0) zeros++;
             else if(num == 1) ones++;
         }  
