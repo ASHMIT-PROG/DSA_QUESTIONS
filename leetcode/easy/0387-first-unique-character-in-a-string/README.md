@@ -42,9 +42,9 @@ The character `'l'` at index 0 is the first character that does not occur at any
 ## Solution
 
 **Language:** Java  
-**Runtime:** 39 ms (beats 8.73%)  
-**Memory:** 46.9 MB (beats 8.55%)  
-**Submitted:** 2027-01-02T00:01:18.898Z  
+**Runtime:** 33 ms (beats 30.21%)  
+**Memory:** 46 MB (beats 97.10%)  
+**Submitted:** 2027-01-02T00:01:35.320Z  
 
 ```java
 import java.util.*;
@@ -59,12 +59,7 @@ class Solution {
 
             char ch = s.charAt(i);
 
-            if (f.containsKey(ch)) {
-                f.put(ch, f.get(ch) + 1);
-            } 
-            else {
-                f.put(ch, 1);
-            }
+            f.put(ch, f.getOrDefault(ch, 0) + 1);
         }
 
         // Step 2: Find first unique character
