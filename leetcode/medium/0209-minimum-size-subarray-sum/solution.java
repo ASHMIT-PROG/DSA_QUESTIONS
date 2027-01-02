@@ -2,7 +2,7 @@ class Solution {
     public int minSubArrayLen(int target, int[] nums) {
        int low  = 0;
        int high = 0;
-       int sum = 0;
+       int sum = 0; // initially at 0
        int res = Integer.MAX_VALUE;
        int n = nums.length;
        while(high<n){
