@@ -13,9 +13,7 @@ Java
  **Example 1:** 
 
 ```
-Input:
-int target = 7;
-int[] nums = new int[]{2, 3, 1, 2, 4, 3};
+Input: target = 7, nums = [2,3,1,2,4,3]
 Output: 2
 Explanation: The subarray [4,3] has the minimal length under the problem constraint.
 
@@ -24,9 +22,7 @@ Explanation: The subarray [4,3] has the minimal length under the problem constra
  **Example 2:** 
 
 ```
-Input:
-int target = 4;
-int[] nums = new int[]{1, 4, 4};
+Input: target = 4, nums = [1,4,4]
 Output: 1
 
 ```
@@ -34,9 +30,7 @@ Output: 1
  **Example 3:** 
 
 ```
-Input:
-int target = 11;
-int[] nums = new int[]{1, 1, 1, 1, 1, 1, 1, 1};
+Input: target = 11, nums = [1,1,1,1,1,1,1,1]
 Output: 0
 
 ```
@@ -56,16 +50,16 @@ Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.86%)  
-**Memory:** 68.1 MB (beats 96.27%)  
-**Submitted:** 2026-12-31T11:33:30.261Z  
+**Runtime:** 1 ms (beats 99.85%)  
+**Memory:** 68.6 MB (beats 63.24%)  
+**Submitted:** 2027-01-02T17:12:29.351Z  
 
 ```java
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
        int low  = 0;
        int high = 0;
-       int sum = 0;
+       int sum = 0; // initially at 0
        int res = Integer.MAX_VALUE;
        int n = nums.length;
        while(high<n){
